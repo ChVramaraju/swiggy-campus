@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+    branches: [main, develop, "feature/**"]
+  pull_request:
+    branches: [main, develop]
+permissions:
+  contents: read
+jobs:
+  repository-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tracked environment files
+        run: |
+          if git ls-files | grep -E '(^|/)\\.env($|\\.)' | grep -vE '(^|/)\\.env\\.example$'; then
+            echo "Potential secret-bearing environment file is tracked."; exit 1
+          fi
+      - name: Validate architecture docs
+        run: |
+          test -s README.md
+          test -s CONTRIBUTING.md
+          test -s docs/ARCHITECTURE.md
+          test -s docs/API_CONTRACT.md
+          test -s docs/DATA_MODEL.md
+          test -s docs/AI_ML_PLAN.md
+          test -s docs/TEAM_WORKFLOW.md
