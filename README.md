@@ -1,70 +1,219 @@
-# Swiggy Campus
+<div align="center">
 
-> An AI-powered, campus-aware food commerce and operations ecosystem for students, approved campus vendors, colleges and permitted pickup/delivery workflows.
+# SWIGGY CAMPUS
 
-## Vision
-Reduce campus food friction through trusted discovery, budget-aware recommendations, group ordering, queue intelligence and coordinated pickup. Swiggy Campus complements existing canteens and vendors.
+### Campus food, intelligently connected.
 
-## Experience pillars
-- Campus-aware discovery with approved vendors, menus, availability, budget and policy.
-- Grounded conversational/voice food assistant.
-- Mutual opt-in food partner matching.
-- Shared group carts with individual payment allocation.
-- Queue/preparation-time estimates and coordinated QR pickup.
-- Campus Food Pulse, vendor operations and college administration portals.
+**An AI-powered campus food commerce and operations ecosystem.**
 
-## Campus modes
-| Mode | Fulfilment |
+[Architecture](docs/ARCHITECTURE.md) · [Frontend Blueprint](docs/FRONTEND_PRODUCT_SPEC.md) · [Development Guide](docs/DEVELOPMENT_GUIDE.md) · [Contributing](CONTRIBUTING.md)
+
+</div>
+
+---
+
+## 01 · Product vision
+
+Swiggy Campus brings students, approved campus food vendors, colleges and permitted fulfilment partners into one campus-aware experience. It reduces food discovery friction, helps students coordinate orders and gives campus vendors better operational visibility.
+
+It is designed to complement existing campus food operators — not replace them.
+
+### Experience pillars
+
+| Experience | What it enables |
 |---|---|
-| Closed | Approved internal vendors only |
-| Restricted | Approved external vendors to designated gates/pickup zones |
-| Open | Permitted external delivery workflows |
+| Campus-aware discovery | Approved menus, budget filters, dietary preferences and fulfilment rules |
+| AI Food Assistant | Conversational discovery grounded in current authorised data |
+| Food Partner Matching | Mutual opt-in matching for students who want to order together |
+| Smart Group Ordering | Shared carts, participant-level items and transparent allocations |
+| Queue Intelligence | Preparation estimates, vendor queue context and pickup coordination |
+| Campus Food Pulse | Opt-in polls and aggregate demand signals |
+| Vendor Operations | Menu availability, order queue and operational insights |
+| College Administration | Vendor approval, campus policy and aggregate analytics |
 
-The server enforces campus policy; hiding a UI element is never authorisation.
+## 02 · Campus operating modes
 
-## Repository map
-```text
-apps/web/              Next.js student, vendor and admin experiences
-services/api/          FastAPI application and domain services
-services/worker/       Background jobs
-packages/contracts/    Shared schemas, generated types and fixtures
-packages/ui/           Shared design system (when justified)
-database/migrations/   Alembic migrations (DB workstream)
-database/seeds/        Synthetic development data only
-ml/                    Experiments, evaluation and inference interfaces
-infra/                 Docker and deployment configuration
-docs/                  Architecture and workstream contracts
+| Mode | Product behaviour |
+|---|---|
+| **Closed campus** | Only college-approved internal vendors are discoverable and orderable. |
+| **Restricted campus** | Approved external vendors may fulfil to designated gates or pickup zones. |
+| **Open campus** | Permitted external delivery workflows may be enabled. |
+
+> **Policy principle:** the backend is authoritative. Hiding an option in the frontend is not access control.
+
+## 03 · System at a glance
+
+```mermaid
+flowchart TB
+    STUDENT[Student Experience]
+    VENDOR[Vendor Portal]
+    ADMIN[College Admin Portal]
+    WEB[Next.js Web Application]
+    API[FastAPI Modular API]
+    AUTH[Identity & Campus Policy]
+    COMMERCE[Campus Commerce Domains]
+    AI[AI Orchestration & Inference]
+    DB[(PostgreSQL / pgvector)]
+    CACHE[(Redis / Background Jobs)]
+    ADAPTERS[Authorised Integration Adapters]
+    OBS[Audit / Logs / Metrics]
+
+    STUDENT --> WEB
+    VENDOR --> WEB
+    ADMIN --> WEB
+    WEB --> API
+    API --> AUTH
+    API --> COMMERCE
+    COMMERCE --> DB
+    COMMERCE --> CACHE
+    COMMERCE --> AI
+    AI --> DB
+    COMMERCE --> ADAPTERS
+    API --> OBS
 ```
 
-## Technology direction
-- Web: Next.js App Router, React, TypeScript, Tailwind, accessible UI primitives, lucide-react, Framer Motion, Zustand, Zod.
-- API: Python 3.13, FastAPI, Pydantic v2, SQLAlchemy 2, Alembic.
-- Data: PostgreSQL, pgvector when justified, Redis, ARQ or maintained equivalent.
-- AI/ML: provider-agnostic LLM adapter, LangGraph when useful, PyTorch/scikit-learn/Transformers for evaluated experiments; optional Sarvam speech.
-- Quality: Vitest, Testing Library, Playwright, Pytest, Ruff, mypy/pyright, ESLint, Prettier.
-- Delivery: Docker, GitHub Actions, managed hosting selected after access, cost and data-residency review.
+Read the [full architecture](docs/ARCHITECTURE.md) and [API contract](docs/API_CONTRACT.md).
 
-See [Architecture](docs/ARCHITECTURE.md), [Tech Stack](docs/TECH_STACK.md), [API Contract](docs/API_CONTRACT.md), [Data Model](docs/DATA_MODEL.md), [AI/ML Plan](docs/AI_ML_PLAN.md), [Team Workflow](docs/TEAM_WORKFLOW.md).
+## 04 · Repository map
 
-## Local foundation
-Copy `.env.example` to `.env`, then start local dependencies with `docker compose up -d postgres redis`. Follow app-specific READMEs as services are implemented. Never commit real secrets, private student records or payment data.
+```text
+swiggy-campus/
+├── .github/
+│   └── workflows/             # CI automation
+├── apps/
+│   └── web/                   # Next.js experience
+│       ├── README.md
+│       └── STRUCTURE.md       # Detailed frontend folder blueprint
+├── services/
+│   ├── api/                   # FastAPI modular backend
+│   │   ├── README.md
+│   │   └── STRUCTURE.md
+│   └── worker/                # Async jobs and scheduled tasks
+├── packages/
+│   ├── contracts/             # Shared API contracts and generated types
+│   └── ui/                    # Reusable design system
+├── database/                  # PostgreSQL schema and migrations
+│   ├── README.md
+│   └── STRUCTURE.md
+├── ml/                        # AI/ML experiments and inference
+│   ├── README.md
+│   └── STRUCTURE.md
+├── infra/                     # Docker and deployment assets
+├── docs/                      # Product, architecture and engineering docs
+├── .env.example
+├── docker-compose.yml
+├── CONTRIBUTING.md
+└── README.md
+```
 
-## Workstream ownership
-| Branch | Owner | Scope |
+The folder blueprint documents the intended destination. Application source files will be added incrementally by each workstream; the presence of a documented folder does not imply that its service is already implemented.
+
+## 05 · Technology direction
+
+| Layer | Proposed stack |
+|---|---|
+| Web | Next.js App Router, React, TypeScript |
+| UI | Tailwind CSS, accessible primitives, lucide-react |
+| Interaction | Framer Motion, Zustand, Zod |
+| API | Python 3.13, FastAPI, Pydantic v2 |
+| Persistence | PostgreSQL, SQLAlchemy 2, Alembic |
+| Vector retrieval | pgvector, only where justified |
+| Cache / jobs | Redis, ARQ or maintained alternative |
+| AI orchestration | Provider abstraction; LangGraph where useful |
+| ML experimentation | PyTorch, scikit-learn, Hugging Face |
+| Speech | Sarvam adapter, subject to access and evaluation |
+| Testing | Pytest, Vitest, Testing Library, Playwright |
+| Quality | Ruff, mypy/pyright, ESLint, Prettier |
+| Delivery | Docker, GitHub Actions, managed hosting TBD |
+
+These are proposed choices, not claims that paid services, credentials, deployments or external integrations are already active. See [Technology Decisions](docs/TECH_STACK.md) and [Decision Log](docs/DECISIONS.md).
+
+## 06 · Team ownership
+
+| Workstream | Branch | Owner |
 |---|---|---|
-| `feature/frontend-sanjit` | Sanjit | Web UI and API client |
-| `feature/backend-ramaraju` | Ramaraju | FastAPI, business rules and integrations |
-| `feature/database-nikhil` | Nikhil | ERD, schema, migrations, indexes and RLS |
-| `feature/aiml-sanjay` | Sanjay | Data pipeline, experiments, evaluation and inference |
-| `develop` | All | Integration and end-to-end validation |
+| Frontend | `feature/frontend-sanjit` | Sanjit |
+| Backend | `feature/backend-ramaraju` | Ramaraju |
+| Database | `feature/database-nikhil` | Nikhil |
+| AI / ML | `feature/aiml-sanjay` | Sanjay |
+| Integration | `develop` | Entire team |
+| Stable release | `main` | Reviewed release |
 
-## Engineering rules
-- Feature branches PR into `develop`; release-ready `develop` PRs into `main`.
-- OpenAPI is the API contract; review migrations before dependent backend work.
-- Backend owns price, stock, order state, campus policy and authorisation.
-- AI recommends; deterministic services validate and execute.
-- Use idempotency for checkout and single-use expiring pickup tokens.
-- Mock integrations must say **DEMO / SIMULATED**. Never claim live Swiggy access without authorised credentials and verification.
+### Pull request flow
 
-## Status
-Architecture and workstream contracts are documented; proposed technologies are not claims of deployed infrastructure or live provider access.
+```text
+feature/frontend-sanjit ─┐
+feature/backend-ramaraju ├──> develop ───> main
+feature/database-nikhil ┤
+feature/aiml-sanjay ─────┘
+```
+
+Feature work merges into `develop` through reviewed pull requests. Only tested, release-ready work is promoted from `develop` to `main`.
+
+## 07 · Developer quick start
+
+### Prerequisites
+
+- Git
+- Node.js LTS
+- Python 3.13
+- Docker Desktop
+
+### Local infrastructure
+
+```bash
+git clone https://github.com/ChVramaraju/swiggy-campus.git
+cd swiggy-campus
+cp .env.example .env
+docker compose up -d postgres redis
+docker compose ps
+```
+
+App-specific install and run commands will be documented in each application once its executable scaffold is committed.
+
+### Environment safety
+
+Never commit `.env`, provider keys, MCP tokens, payment credentials, production data or private student records. Use approved secret stores for deployed environments.
+
+## 08 · Engineering principles
+
+1. **Backend-authoritative:** prices, stock, campus policy, order status and permissions are validated server-side.
+2. **AI is assistive:** model output is structured, grounded and validated; deterministic services authorise actions.
+3. **Transaction safety:** explicit confirmation, idempotency keys and audited order transitions.
+4. **Privacy by design:** campus isolation, data minimisation, consent, retention and access controls.
+5. **Honest integrations:** mock providers are labelled `DEMO / SIMULATED`; live status requires authorised credentials and a verified connection.
+6. **Accessible by default:** responsive layouts, keyboard access, semantic labels, focus visibility and reduced-motion support.
+7. **Incremental delivery:** modular boundaries first; avoid premature microservices and unnecessary dependencies.
+
+## 09 · Project documentation
+
+| Document | Why it exists |
+|---|---|
+| [System Architecture](docs/ARCHITECTURE.md) | System boundaries, data flow and trust model |
+| [Frontend Product Spec](docs/FRONTEND_PRODUCT_SPEC.md) | Hackathon demo journey and UI requirements |
+| [Development Guide](docs/DEVELOPMENT_GUIDE.md) | Local setup and developer workflow |
+| [Tech Stack](docs/TECH_STACK.md) | Technology choices and maturity |
+| [API Contract](docs/API_CONTRACT.md) | Shared endpoint and transaction conventions |
+| [Data Model](docs/DATA_MODEL.md) | Domain entities and data principles |
+| [AI / ML Plan](docs/AI_ML_PLAN.md) | Model workstream and evaluation |
+| [Security & Privacy](docs/SECURITY_AND_PRIVACY.md) | Security and data protection baseline |
+| [Demo Truth](docs/DEMO_AND_INTEGRATION_TRUTH.md) | Demo/live provenance requirements |
+| [Quality Gates](docs/QUALITY_GATES.md) | Definition of done by workstream |
+| [Decision Log](docs/DECISIONS.md) | Architecture decision records |
+| [Release Checklist](docs/RELEASE_CHECKLIST.md) | Release readiness |
+
+## 10 · Current implementation status
+
+**Foundation:** repository structure blueprint, ownership model, architecture and product specifications, local PostgreSQL/Redis configuration and initial CI hygiene workflow.
+
+**Next milestone:** build the frontend demo first, using stable fixtures and typed API boundaries, while backend/database/AI workstreams implement their contracts in parallel.
+
+---
+
+<div align="center">
+
+**Built for the campus. Designed to scale responsibly.**
+
+*Hackathon prototype — not an official Swiggy production service.*
+
+</div>
