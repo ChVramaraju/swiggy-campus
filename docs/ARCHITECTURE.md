@@ -93,4 +93,4 @@ These are proposed targets, not deployed services. Select final providers after 
 - Backend owns business rules and validation.
 - AI/ML returns recommendations or structured assistance; backend authorises all actions.
 - Frontend never calls private provider credentials directly.
-- Feature branches merge to main through reviewed pull requests.
+- Feature branches merge to `develop` through reviewed pull requests; release-ready `develop` merges to `main`.
