@@ -11,7 +11,7 @@
 ## Rules
 1. Keep `main` releasable; do not work directly on it.
 2. Each owner commits only within their workstream unless agreed.
-3. Open pull requests into `main`; use descriptive titles and link issues.
+3. Open feature pull requests into `develop`; use descriptive titles and link issues. Promote tested `develop` to `main` through a release pull request.
 4. Require at least one teammate review before merging.
 5. Never commit secrets, API keys, credentials, private student data or real payment data.
 6. Add tests for business rules and regression fixes.
