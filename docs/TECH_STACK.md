@@ -3,10 +3,10 @@
 ## Proposed baseline
 | Layer | Technology | Status |
 |---|---|---|
-| Web app | Next.js App Router, React, TypeScript | Proposed |
-| Styling/UI | Tailwind CSS, accessible component primitives, lucide-react | Proposed |
-| Motion/state | Framer Motion, Zustand | Proposed |
-| Validation | Zod (frontend), Pydantic v2 (backend) | Proposed |
+| Web app | Next.js App Router, React, TypeScript | Configured (`apps/web`) |
+| Styling/UI | Tailwind CSS, Radix UI primitives, `lucide-react`, `sonner`, `next-themes`, `recharts` | Configured (`apps/web`) |
+| Motion/state | Framer Motion, Zustand, TanStack Query, React Hook Form | Configured (`apps/web`) |
+| Validation | Zod (frontend), Pydantic v2 (backend) | Frontend configured; backend proposed |
 | API | Python 3.13, FastAPI | Proposed |
 | ORM/migrations | SQLAlchemy 2, Alembic | Proposed |
 | Database | PostgreSQL, pgvector where semantic retrieval is needed | Proposed |

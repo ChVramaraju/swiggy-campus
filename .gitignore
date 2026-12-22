@@ -78,6 +78,11 @@ web_modules/
 .next
 out
 
+# Playwright artifacts
+test-results/
+playwright-report/
+blob-report/
+
 # Nuxt.js build / generate output
 .nuxt
 dist

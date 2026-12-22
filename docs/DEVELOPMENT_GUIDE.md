@@ -15,7 +15,16 @@ docker compose up -d postgres redis
 docker compose ps
 ```
 
-Application-specific run commands will be added alongside each app's package and dependency manifests when implementation begins.
+### Frontend (`apps/web`)
+
+```bash
+cd apps/web
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+Run `npm run typecheck`, `npm run lint`, and `npm run build` inside `apps/web` before opening a pull request. Backend, database migrations, and AI/ML service run commands will be added as those workstreams commit their manifests.
 
 ## Engineering gates
 - Format, lint, type-check and test changed code.

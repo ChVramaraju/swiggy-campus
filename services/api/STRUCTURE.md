@@ -9,6 +9,7 @@ services/api/
 │   │   └── endpoints/
 │   ├── core/                 # Settings, logging, security, errors
 │   ├── domain/               # Domain entities and business rules
+│   ├── models/               # Persistence models (SQLAlchemy)
 │   ├── schemas/              # Pydantic request/response models
 │   ├── services/             # Use cases and orchestration
 │   ├── repositories/         # Persistence interfaces/implementations

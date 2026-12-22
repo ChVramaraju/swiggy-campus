@@ -6,7 +6,7 @@ database/
 ├── seeds/
 │   ├── development/           # Synthetic campus/vendor/menu fixtures
 │   └── README.md
-├── schema/
+├── schemas/
 │   ├── ERD.md
 │   ├── constraints.md
 │   └── indexes.md

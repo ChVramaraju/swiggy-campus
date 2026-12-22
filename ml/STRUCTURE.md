@@ -2,6 +2,10 @@
 
 ```text
 ml/
+├── assistant/                # Assistant intent, grounding, and prompt evaluation
+├── matching/                 # Food-partner matching feature pipelines and baselines
+├── recommendations/          # Menu/vendor ranking and retrieval models
+├── forecasting/              # Queue and preparation-time forecasting
 ├── data/
 │   ├── manifests/             # Dataset provenance and version manifests
 │   └── synthetic/             # Synthetic development examples only

@@ -98,8 +98,10 @@ swiggy-campus/
 ├── ml/                        # AI/ML experiments and inference
 │   ├── README.md
 │   └── STRUCTURE.md
-├── infra/                     # Docker and deployment assets
+├── infra/                     # Docker, deployment, and monitoring assets
 ├── docs/                      # Product, architecture and engineering docs
+├── scripts/                   # Developer and automation scripts
+├── tests/                     # Cross-service integration/system tests
 ├── .env.example
 ├── docker-compose.yml
 ├── CONTRIBUTING.md
@@ -169,7 +171,16 @@ docker compose up -d postgres redis
 docker compose ps
 ```
 
-App-specific install and run commands will be documented in each application once its executable scaffold is committed.
+### Frontend web application (`apps/web`)
+
+```bash
+cd apps/web
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+See [apps/web/README.md](apps/web/README.md) for lint, typecheck, test, and build commands. Backend, database migrations, and AI/ML service commands will be documented as those workstreams commit their manifests.
 
 ### Environment safety
 
